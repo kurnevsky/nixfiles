@@ -11,13 +11,13 @@ rustPlatform.buildRustPackage {
   src = fetchFromGitHub {
     owner = "pointsgame";
     repo = "oppai-rs";
-    rev = "3ebef7343e1311ff61e4dca94bf8f4c4e7586b96";
-    hash = "sha256-gPAZ3cBIX7JTn6CEYwnY5+RpB9E+IJ/7o2SxJQfvcjE=";
+    rev = "afde441a3fde761b8c14c38d4b0e9093a92ad55a";
+    hash = "sha256-h5PklMsWqL4wWDvMh3OyrnDX96c8FbFBgls+RtQUuKA=";
   };
 
   buildAndTestSubdir = "server";
 
-  cargoHash = "sha256-CI9348SPXDyJqNGHOVFfoTO+T0xo1R9F2SUPhOxZYxI=";
+  cargoHash = "sha256-fGz53Dkj4Py9V+X0g/eWHu0aOjtXoqU11tdC2phD1GQ=";
 
   meta = with lib; {
     description = "Kropki server";
