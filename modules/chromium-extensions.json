@@ -11,8 +11,8 @@
   },
   "plasma-integration": {
     "id": "cimiefiiaegbelhefglklhhakcgmhkai",
-    "sha256": "sha256:040zh0sai4bf5ihqjlb2yvihym3wzmaclyfwyf2n63z9n8hi8gjl",
-    "version": "2.2"
+    "sha256": "sha256:1373w4vnfayzsay8ifvc5ac0lj4j7nb8r8fmxw7c79v4g4h6aqwk",
+    "version": "2.2.1"
   },
   "privacy-badger": {
     "id": "pkehgijcmpdhfbdbbnkijodmdjhbjlgp",
@@ -26,8 +26,8 @@
   },
   "ublock-origin-lite": {
     "id": "ddkjiahejlhfcafbddmgiahcphecmpfh",
-    "sha256": "sha256:0rd25008bz430dam645cd6iqimylvby026l398yp8q85lgv4qwzd",
-    "version": "2026.1122.1948"
+    "sha256": "sha256:1wdkciw4rcyq2pj99h69m3qg6zl876v9zal5ff8k515i8iwbvxrj",
+    "version": "2026.1127.1828"
   },
   "find-plus": {
     "id": "fddffkdncgkkdjobemgbpojjeffmmofb",

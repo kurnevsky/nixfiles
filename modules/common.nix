@@ -68,7 +68,7 @@ in
       git
       lsof
       mc
-      sourceHighlight
+      source-highlight
     ];
     shellAliases = {
       ls = "ls --color=auto";
@@ -110,7 +110,7 @@ in
     };
     less = {
       enable = true;
-      lessopen = "| ${pkgs.sourceHighlight}/bin/src-hilite-lesspipe.sh %s";
+      lessopen = "| ${pkgs.source-highlight}/bin/src-hilite-lesspipe.sh %s";
       envVariables.LESS = " -R ";
     };
     # Replaced by nix-index

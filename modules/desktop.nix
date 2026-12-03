@@ -202,7 +202,6 @@
         dmidecode
         docker-compose
         dosfstools
-        dsniff
         e2fsprogs
         efibootmgr
         exfat
