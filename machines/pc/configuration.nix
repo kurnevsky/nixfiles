@@ -75,6 +75,11 @@
           vulkanSupport = true;
         }
       ))
+      (import ../../modules/with-native-optimizations.nix config.networking.hostName (
+        pkgs.callPackage ../../modules/radiance.nix {
+          gpuTargets = "gfx1100;gfx1200";
+        }
+      ))
       (callPackage ../../modules/apollo-air1-exporter.nix { })
     ];
     variables.RUSTICL_ENABLE = "radeonsi";
