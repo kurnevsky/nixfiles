@@ -85,8 +85,26 @@
         old:
         let
           rocm = builtins.elem (super.lib.cmakeBool "GGML_HIP" true) old.cmakeFlags;
+          vulkan = builtins.elem (super.lib.cmakeBool "GGML_VULKAN" true) old.cmakeFlags;
+          # ggml-vulkan builds its own static shaderc and otherwise downloads
+          # the sources with FetchContent. Assemble a shaderc checkout with
+          # populated third_party from the nixpkgs sources instead.
+          shadercSources = super.runCommand "ggml-vulkan-shaderc-sources" { } ''
+            cp -r --no-preserve=mode ${super.shaderc.src} $out
+            ln -s ${super.glslang.src} $out/third_party/glslang
+            ln -s ${super.spirv-tools.src} $out/third_party/spirv-tools
+            ln -s ${super.spirv-headers.src} $out/third_party/spirv-headers
+          '';
         in
         {
+          version = "1.2.0";
+          src = super.fetchFromGitHub {
+            owner = "ggml-org";
+            repo = "llama.cpp";
+            tag = "v1.2.0";
+            hash = "sha256-lXTHl74vx6vzPJnHvajH0CCKd9y0rUM7KJZzZm7UmmM=";
+          };
+          npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
           buildInputs = old.buildInputs ++ super.lib.optionals rocm [ super.rocmPackages.rccl ];
           cmakeFlags =
             old.cmakeFlags
@@ -95,6 +113,9 @@
             ]
             ++ super.lib.optionals rocm [
               (super.lib.cmakeBool "GGML_HIP_RCCL" true)
+            ]
+            ++ super.lib.optionals vulkan [
+              (super.lib.cmakeFeature "GGML_VULKAN_SHADERC_SOURCE_DIR" "${shadercSources}")
             ];
         }
       );
@@ -121,6 +142,13 @@
           ];
         });
       };
+    })
+    (_self: super: {
+      wesnoth = super.wesnoth.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          ./wesnoth/0001-Ignore-empty-text-editing-events.patch
+        ];
+      });
     })
     (_self: super: {
       # https://chrome.google.com/webstore/detail/{id}

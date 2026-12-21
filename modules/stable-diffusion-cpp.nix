@@ -22,6 +22,15 @@ stdenv.mkDerivation {
 
   src = inputs.stable-diffusion-cpp;
 
+  # Upstream only adds include/ to the sd-hip target when hipblaslt is found,
+  # but host_upload.cu needs stable-diffusion.h regardless.
+  postPatch = ''
+    substituteInPlace src/core/cuda/CMakeLists.txt \
+      --replace-fail \
+        'target_include_directories(''${TARGET} PRIVATE "''${PROJECT_SOURCE_DIR}/src")' \
+        'target_include_directories(''${TARGET} PRIVATE "''${PROJECT_SOURCE_DIR}/src" "''${PROJECT_SOURCE_DIR}/include")'
+  '';
+
   nativeBuildInputs = [
     cmake
     git
@@ -32,6 +41,7 @@ stdenv.mkDerivation {
     [
       clr
       hipblas
+      hipblaslt
       rocblas
     ]
   ) ++ lib.optionals vulkanSupport [

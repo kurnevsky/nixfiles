@@ -25,10 +25,10 @@ index 636d4bc8f2..ddd33f6b08 100644
  }
  
 diff --git a/Telegram/SourceFiles/data/components/sponsored_messages.cpp b/Telegram/SourceFiles/data/components/sponsored_messages.cpp
-index ef9712037b..554d2472f6 100644
+index ead2e7fe6a..f9e33226ce 100644
 --- a/Telegram/SourceFiles/data/components/sponsored_messages.cpp
 +++ b/Telegram/SourceFiles/data/components/sponsored_messages.cpp
-@@ -302,17 +302,11 @@ HistoryItem *SponsoredMessages::injectItem(
+@@ -300,17 +300,11 @@ HistoryItem *SponsoredMessages::injectItem(
  }
  
  bool SponsoredMessages::canHaveFor(not_null<History*> history) const {

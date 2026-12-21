@@ -1,8 +1,8 @@
 diff --git a/Telegram/SourceFiles/data/data_peer.cpp b/Telegram/SourceFiles/data/data_peer.cpp
-index 33a0313c76..a95d0021e4 100644
+index 13b4c86212..843b21642e 100644
 --- a/Telegram/SourceFiles/data/data_peer.cpp
 +++ b/Telegram/SourceFiles/data/data_peer.cpp
-@@ -773,7 +773,7 @@ bool PeerData::canEditMessagesIndefinitely() const {
+@@ -771,7 +771,7 @@ bool PeerData::canEditMessagesIndefinitely() const {
  }
  
  bool PeerData::canExportChatHistory() const {
@@ -10,12 +10,12 @@ index 33a0313c76..a95d0021e4 100644
 +	if (isRepliesChat() || isVerifyCodes()) {
  		return false;
  	} else if (const auto channel = asChannel()) {
- 		if (!channel->amIn() && channel->invitePeekExpires()) {
+ 		if (!channel->amParticipant() && channel->invitePeekExpires()) {
 diff --git a/Telegram/SourceFiles/data/data_story.cpp b/Telegram/SourceFiles/data/data_story.cpp
-index 440f30e710..143f6b7976 100644
+index b8dd781656..a92d395fb8 100644
 --- a/Telegram/SourceFiles/data/data_story.cpp
 +++ b/Telegram/SourceFiles/data/data_story.cpp
-@@ -446,12 +446,11 @@ bool Story::out() const {
+@@ -499,12 +499,11 @@ bool Story::out() const {
  }
  
  bool Story::canDownloadIfPremium() const {
@@ -31,7 +31,7 @@ index 440f30e710..143f6b7976 100644
  
  bool Story::canShare() const {
 diff --git a/Telegram/SourceFiles/editor/editor_message_source.cpp b/Telegram/SourceFiles/editor/editor_message_source.cpp
-index 3c8fede225..c9db109a6e 100644
+index 3a8716e2d8..1a44c79d23 100644
 --- a/Telegram/SourceFiles/editor/editor_message_source.cpp
 +++ b/Telegram/SourceFiles/editor/editor_message_source.cpp
 @@ -87,9 +87,7 @@ namespace {
@@ -46,10 +46,10 @@ index 3c8fede225..c9db109a6e 100644
  
  bool CanRenderMessage(not_null<HistoryItem*> item) {
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index 78c2bf87ca..5f04045501 100644
+index 41d2e2e1ac..644dd70035 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
-@@ -827,18 +827,7 @@ void HistoryInner::setupSwipeReplyAndBack() {
+@@ -832,18 +832,7 @@ void HistoryInner::setupSwipeReplyAndBack() {
  }
  
  bool HistoryInner::hasSelectRestriction() const {
@@ -69,7 +69,7 @@ index 78c2bf87ca..5f04045501 100644
  }
  
  void HistoryInner::messagesReceived(
-@@ -3978,12 +3967,12 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
+@@ -4014,12 +4003,12 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
  }
  
  bool HistoryInner::hasCopyRestriction(HistoryItem *item) const {
@@ -84,7 +84,7 @@ index 78c2bf87ca..5f04045501 100644
  }
  
  bool HistoryInner::showCopyRestriction(HistoryItem *item) {
-@@ -4011,18 +4000,7 @@ bool HistoryInner::showCopyMediaRestriction(not_null<HistoryItem*> item) {
+@@ -4047,18 +4036,7 @@ bool HistoryInner::showCopyMediaRestriction(not_null<HistoryItem*> item) {
  }
  
  bool HistoryInner::hasCopyRestrictionForSelected() const {
@@ -105,10 +105,10 @@ index 78c2bf87ca..5f04045501 100644
  
  bool HistoryInner::showCopyRestrictionForSelected() {
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 823e058643..75dcc12331 100644
+index bdb373fc65..2a6030f08f 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
-@@ -3519,19 +3519,11 @@ bool HistoryItem::forbidsForward() const {
+@@ -3524,19 +3524,11 @@ bool HistoryItem::forbidsForward() const {
  }
  
  bool HistoryItem::forbidsSaving() const {
@@ -129,10 +129,10 @@ index 823e058643..75dcc12331 100644
  }
  
 diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-index 5e6d2e171a..36f85b4c5b 100644
+index 447c9231d0..385f146e08 100644
 --- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-@@ -2390,7 +2390,7 @@ void AddPollActions(
+@@ -2491,7 +2491,7 @@ void AddPollActions(
  						item->history()->peer,
  						MsgId(),
  						std::move(text),
@@ -142,10 +142,10 @@ index 5e6d2e171a..36f85b4c5b 100644
  			}, &st::menuIconTranslate);
  		}
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-index c0e8d04bc5..bb39f2a916 100644
+index 623573e9b9..e062db1033 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-@@ -2371,13 +2371,11 @@ bool ListWidget::isEmpty() const {
+@@ -2445,13 +2445,11 @@ bool ListWidget::isEmpty() const {
  }
  
  bool ListWidget::hasCopyRestriction(HistoryItem *item) const {
@@ -161,7 +161,7 @@ index c0e8d04bc5..bb39f2a916 100644
  }
  
  bool ListWidget::showCopyRestriction(HistoryItem *item) {
-@@ -2400,22 +2398,6 @@ bool ListWidget::showCopyMediaRestriction(not_null<HistoryItem*> item) {
+@@ -2474,22 +2472,6 @@ bool ListWidget::showCopyMediaRestriction(not_null<HistoryItem*> item) {
  }
  
  bool ListWidget::hasCopyRestrictionForSelected() const {
@@ -184,7 +184,7 @@ index c0e8d04bc5..bb39f2a916 100644
  	return false;
  }
  
-@@ -2435,9 +2417,7 @@ bool ListWidget::showCopyRestrictionForSelected() {
+@@ -2509,9 +2491,7 @@ bool ListWidget::showCopyRestrictionForSelected() {
  }
  
  bool ListWidget::hasSelectRestriction() const {
@@ -195,7 +195,7 @@ index c0e8d04bc5..bb39f2a916 100644
  }
  
  Element *ListWidget::lookupItemByY(int y) const {
-@@ -7286,43 +7266,18 @@ void ConfirmSendNowSelectedItems(not_null<ListWidget*> widget) {
+@@ -7539,43 +7519,18 @@ void ConfirmSendNowSelectedItems(not_null<ListWidget*> widget) {
  CopyRestrictionType CopyRestrictionTypeFor(
  		not_null<PeerData*> peer,
  		HistoryItem *item) {
@@ -243,10 +243,10 @@ index c0e8d04bc5..bb39f2a916 100644
  
  PeerData *FirstRevealWaitPeer(not_null<HistoryItem*> item) {
 diff --git a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-index 3ce5d33089..4ed7fcbce1 100644
+index 8e524841cd..54bf7225f8 100644
 --- a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-@@ -1492,15 +1492,14 @@ void TopBarWidget::updateMembersShowArea() {
+@@ -1514,15 +1514,14 @@ void TopBarWidget::updateMembersShowArea() {
  }
  
  bool TopBarWidget::showSelectedState() const {
@@ -265,10 +265,10 @@ index 3ce5d33089..4ed7fcbce1 100644
  		&& _canDelete == canDelete
  		&& _canForward == canForward
 diff --git a/Telegram/SourceFiles/info/media/info_media_list_widget.cpp b/Telegram/SourceFiles/info/media/info_media_list_widget.cpp
-index 33901296f9..592d8b949e 100644
+index db2d07782c..079a43944b 100644
 --- a/Telegram/SourceFiles/info/media/info_media_list_widget.cpp
 +++ b/Telegram/SourceFiles/info/media/info_media_list_widget.cpp
-@@ -2495,13 +2495,6 @@ void ListWidget::performDrag() {
+@@ -2567,13 +2567,6 @@ void ListWidget::performDrag() {
  		pressedHandler->property(
  			kDocumentLinkMediaProperty).toULongLong());
  	if (document) {
@@ -283,10 +283,10 @@ index 33901296f9..592d8b949e 100644
  		if (filepath.isEmpty()) {
  			return;
 diff --git a/Telegram/SourceFiles/info/media/info_media_provider.cpp b/Telegram/SourceFiles/info/media/info_media_provider.cpp
-index 43bfa6e1c5..5d122f89b8 100644
+index 39ddd09e6f..a07dae1f7c 100644
 --- a/Telegram/SourceFiles/info/media/info_media_provider.cpp
 +++ b/Telegram/SourceFiles/info/media/info_media_provider.cpp
-@@ -79,16 +79,7 @@ Type Provider::type() {
+@@ -153,16 +153,7 @@ Type Provider::type() {
  }
  
  bool Provider::hasSelectRestriction() {
@@ -305,10 +305,10 @@ index 43bfa6e1c5..5d122f89b8 100644
  
  rpl::producer<bool> Provider::hasSelectRestrictionChanges() {
 diff --git a/Telegram/SourceFiles/info/stories/info_stories_provider.cpp b/Telegram/SourceFiles/info/stories/info_stories_provider.cpp
-index 5e67556e41..06224d071d 100644
+index 1956eaf3be..a4023164e6 100644
 --- a/Telegram/SourceFiles/info/stories/info_stories_provider.cpp
 +++ b/Telegram/SourceFiles/info/stories/info_stories_provider.cpp
-@@ -75,12 +75,7 @@ Type Provider::type() {
+@@ -76,12 +76,7 @@ Type Provider::type() {
  }
  
  bool Provider::hasSelectRestriction() {
@@ -323,7 +323,7 @@ index 5e67556e41..06224d071d 100644
  
  rpl::producer<bool> Provider::hasSelectRestrictionChanges() {
 diff --git a/Telegram/SourceFiles/iv/iv_instance.cpp b/Telegram/SourceFiles/iv/iv_instance.cpp
-index 8ba7aff459..c323145d2b 100644
+index d72354b7ab..f6af904e1e 100644
 --- a/Telegram/SourceFiles/iv/iv_instance.cpp
 +++ b/Telegram/SourceFiles/iv/iv_instance.cpp
 @@ -154,8 +154,7 @@ struct LocalMarkdownTarget {
@@ -337,7 +337,7 @@ index 8ba7aff459..c323145d2b 100644
  
  [[nodiscard]] QString RichMessageKey(FullMsgId itemId) {
 diff --git a/Telegram/SourceFiles/iv/iv_rich_message_html_export.cpp b/Telegram/SourceFiles/iv/iv_rich_message_html_export.cpp
-index 6888d25a22..bc7a07b526 100644
+index 1d5a71ca56..0fa21c1e3c 100644
 --- a/Telegram/SourceFiles/iv/iv_rich_message_html_export.cpp
 +++ b/Telegram/SourceFiles/iv/iv_rich_message_html_export.cpp
 @@ -2135,7 +2135,7 @@ void AddSaveRichMessageHtmlActionForItem(
@@ -350,10 +350,10 @@ index 6888d25a22..bc7a07b526 100644
  	}
  	const auto itemId = item->fullId();
 diff --git a/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp b/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
-index a0f076ca98..2f84f8a936 100644
+index d768ae3c06..c3affbfe16 100644
 --- a/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
 +++ b/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
-@@ -1474,17 +1474,7 @@ QSize OverlayWidget::flipSizeByRotation(QSize size) const {
+@@ -1473,17 +1473,7 @@ QSize OverlayWidget::flipSizeByRotation(QSize size) const {
  }
  
  bool OverlayWidget::hasCopyMediaRestriction(bool skipPremiumCheck) const {
@@ -367,16 +367,16 @@ index a0f076ca98..2f84f8a936 100644
 -	}
 -	return (_history && !_history->peer->allowsForwarding())
 -		|| (_message && _message->forbidsSaving())
--		|| (_history && _screenshotProtected);
+-		|| _screenshotProtected;
 +	return false;
  }
  
  bool OverlayWidget::showCopyMediaRestriction(bool skipPRemiumCheck) {
 diff --git a/Telegram/SourceFiles/window/window_session_controller.cpp b/Telegram/SourceFiles/window/window_session_controller.cpp
-index b82712d4ac..152bf3d61f 100644
+index 60f68a2dfc..682de8be3c 100644
 --- a/Telegram/SourceFiles/window/window_session_controller.cpp
 +++ b/Telegram/SourceFiles/window/window_session_controller.cpp
-@@ -146,9 +146,7 @@ base::options::toggle OptionExternalMediaViewer({
+@@ -151,9 +151,7 @@ base::options::toggle OptionExternalMediaViewer({
  });
  
  [[nodiscard]] bool HasSavingRestriction(HistoryItem *item) {

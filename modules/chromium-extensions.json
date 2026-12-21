@@ -6,8 +6,8 @@
   },
   "decentraleyes": {
     "id": "ldpochfccmkkmhdbclfhpagapcfdljkj",
-    "sha256": "sha256:056slds04sb38gcwgbrigvk05xj7mg82a9mzai7024j5lgsvwnrd",
-    "version": "3.0.2"
+    "sha256": "sha256:0kypikm9q392yjd8kjl523blgb7rkah1gxn0vx1ncp8sx2q8968n",
+    "version": "3.0.3"
   },
   "plasma-integration": {
     "id": "cimiefiiaegbelhefglklhhakcgmhkai",
@@ -26,8 +26,8 @@
   },
   "ublock-origin-lite": {
     "id": "ddkjiahejlhfcafbddmgiahcphecmpfh",
-    "sha256": "sha256:1wdkciw4rcyq2pj99h69m3qg6zl876v9zal5ff8k515i8iwbvxrj",
-    "version": "2026.1127.1828"
+    "sha256": "sha256:0s9m2a17q570csaxvkfwxjbv45v5zy9jg0r11c5n0ihxxqv6wg24",
+    "version": "2026.1218.1630"
   },
   "find-plus": {
     "id": "fddffkdncgkkdjobemgbpojjeffmmofb",
@@ -41,13 +41,13 @@
   },
   "refined-github": {
     "id": "hlepfoohegkhhmjieoechaddaejaokhf",
-    "sha256": "sha256:16hay2ppllay4gqylwgdajsb3dakyl5mz89qxjajjzbrfbsbfr6k",
-    "version": "26.11.6"
+    "sha256": "sha256:1d70dkwmymcpgrmhlf2wxqqx9yw3a7awvqmbdh5arw00wx2cbi2s",
+    "version": "26.12.12"
   },
   "keepassxc-browser": {
     "id": "oboonakemofpalcgghocfoadofidjkkk",
-    "sha256": "sha256:0kih8qkfqpxif5pf9p1zxw28fvmncp1ylc3dpfp197lvyfdcv9md",
-    "version": "1.10.4.1"
+    "sha256": "sha256:1i3fy3pbnqlys861h8c9jx56a0iiqwdcq5pw1n6j6yawh9ns9qa1",
+    "version": "1.10.5"
   },
   "geo-spoof": {
     "id": "dgdbdodafgaeifgajaajohkjjgobcgje",
